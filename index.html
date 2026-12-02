@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Bag Builder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="header-inner">
+        <span class="logo">🏀</span>
+        <div>
+          <h1>The Bag Builder</h1>
+          <p class="tagline">Fill this out. Get your personalized study guide.</p>
+        </div>
+      </div>
+    </header>
+
+    <form id="profileForm" novalidate>
+
+      <!-- ── SECTION 1: GOALS ── -->
+      <section class="form-section" id="sec-goals">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <div>
+            <h2>The Target</h2>
+            <p class="section-desc">What are we building toward? Be honest — this anchors everything else.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">What does leveling up mean to you right now? <span class="hint">Pick up to 3</span></label>
+          <div class="checkbox-grid" id="goals-grid">
+            <label class="check-card"><input type="checkbox" name="goals" value="bigger_bag" id="goal-bag"> <span>Build a bigger bag of moves</span></label>
+            <label class="check-card"><input type="checkbox" name="goals" value="better_shooter"> <span>Become a better shooter</span></label>
+            <label class="check-card"><input type="checkbox" name="goals" value="finish_rim"> <span>Finish better at the rim</span></label>
+            <label class="check-card"><input type="checkbox" name="goals" value="read_defense"> <span>Read the defense better</span></label>
+            <label class="check-card"><input type="checkbox" name="goals" value="improve_defense"> <span>Improve my defense</span></label>
+            <label class="check-card"><input type="checkbox" name="goals" value="specific_format"> <span>Play better in a specific format</span></label>
+            <label class="check-card"><input type="checkbox" name="goals" value="pro_move" id="goal-pro"> <span>Develop a specific pro move</span></label>
+            <label class="check-card"><input type="checkbox" name="goals" value="play_smarter"> <span>Just play smarter overall</span></label>
+          </div>
+        </div>
+
+        <!-- Conditional: bigger bag -->
+        <div class="field conditional" id="cond-bag">
+          <label class="field-label">Where on the court do you feel most limited?</label>
+          <select name="bag_limitation">
+            <option value="">Select one...</option>
+            <option value="mid_range">Mid-range — nothing between the rim and the three</option>
+            <option value="off_ball">Off-ball — I only know what to do when I have the ball</option>
+            <option value="left_side">Left side of the court — I always go right</option>
+            <option value="post">Post game — I have no back-to-the-basket moves</option>
+            <option value="off_dribble">Off the dribble — my bag is all catch-and-shoot</option>
+            <option value="creation">Creating off screens / without the ball</option>
+          </select>
+        </div>
+
+        <!-- Conditional: specific format -->
+        <div class="field conditional" id="cond-format-goal">
+          <label class="field-label">Which format do you want to play better in?</label>
+          <select name="format_goal">
+            <option value="">Select one...</option>
+            <option value="5v5">5v5</option>
+            <option value="3v3">3v3</option>
+            <option value="2v2">2v2</option>
+            <option value="1v1">1v1</option>
+          </select>
+        </div>
+
+        <!-- Conditional: pro move -->
+        <div class="field conditional" id="cond-pro-move">
+          <label class="field-label">What's the specific pro move you're working toward?</label>
+          <input type="text" name="pro_move_goal" placeholder="e.g. SGA's deceleration pull-up, Kyrie's euro step, Steph's off-screen catch-and-shoot" />
+        </div>
+      </section>
+
+      <!-- ── SECTION 2: CONTEXT ── -->
+      <section class="form-section" id="sec-context">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <div>
+            <h2>The Canvas</h2>
+            <p class="section-desc">Your physical profile and game environment. Be accurate — this is what determines your comp and your drill prescription.</p>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label">Height</label>
+            <input type="text" name="height" placeholder="e.g. 5'10&quot;" />
+          </div>
+          <div class="field">
+            <label class="field-label">Weight (lbs)</label>
+            <input type="number" name="weight" placeholder="e.g. 170" />
+          </div>
+          <div class="field">
+            <label class="field-label">Age</label>
+            <input type="number" name="age" placeholder="e.g. 24" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label">Dominant Hand</label>
+            <select name="dominant_hand">
+              <option value="">Select...</option>
+              <option value="right">Right</option>
+              <option value="left">Left</option>
+              <option value="ambidextrous">Ambidextrous</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label">Wingspan (optional)</label>
+            <input type="text" name="wingspan" placeholder="e.g. 6'0&quot; or leave blank" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">How is your first step?</label>
+          <div class="radio-row">
+            <label class="radio-card"><input type="radio" name="first_step" value="elite"> <span>Elite — I blow by defenders easily</span></label>
+            <label class="radio-card"><input type="radio" name="first_step" value="average"> <span>Average — I'm about even with most guys</span></label>
+            <label class="radio-card"><input type="radio" name="first_step" value="slow"> <span>Slow — I rely on skill and positioning, not speed</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Can you stop on a dime, or do you need a few steps to brake?</label>
+          <div class="radio-row">
+            <label class="radio-card"><input type="radio" name="deceleration" value="sharp"> <span>I can stop instantly — one foot, no momentum</span></label>
+            <label class="radio-card"><input type="radio" name="deceleration" value="decent"> <span>Decent — I can stop in 1-2 steps</span></label>
+            <label class="radio-card"><input type="radio" name="deceleration" value="slow_brake"> <span>I need a few steps to fully brake</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">In transition, how do you compare to your defenders?</label>
+          <div class="radio-row">
+            <label class="radio-card"><input type="radio" name="transition_speed" value="ahead"> <span>Usually ahead — I can outrun most</span></label>
+            <label class="radio-card"><input type="radio" name="transition_speed" value="even"> <span>About even — I'm in the mix</span></label>
+            <label class="radio-card"><input type="radio" name="transition_speed" value="behind"> <span>Usually behind — I play slower</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Primary game format right now</label>
+          <div class="checkbox-grid">
+            <label class="check-card"><input type="checkbox" name="format" value="5v5"> <span>5v5</span></label>
+            <label class="check-card"><input type="checkbox" name="format" value="3v3"> <span>3v3</span></label>
+            <label class="check-card"><input type="checkbox" name="format" value="2v2"> <span>2v2</span></label>
+            <label class="check-card"><input type="checkbox" name="format" value="1v1"> <span>1v1</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Indoor, outdoor, or both?</label>
+          <div class="radio-row">
+            <label class="radio-card"><input type="radio" name="environment" value="indoor"> <span>Indoor only</span></label>
+            <label class="radio-card"><input type="radio" name="environment" value="outdoor"> <span>Outdoor only</span></label>
+            <label class="radio-card"><input type="radio" name="environment" value="both"> <span>Both</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">How would you describe the competition level of your runs?</label>
+          <div class="radio-row">
+            <label class="radio-card"><input type="radio" name="competition_level" value="casual"> <span>Super casual — just having fun</span></label>
+            <label class="radio-card"><input type="radio" name="competition_level" value="sweaty"> <span>Sweaty try-hards — everyone's competing</span></label>
+            <label class="radio-card"><input type="radio" name="competition_level" value="organized"> <span>Organized runs with referees / league play</span></label>
+            <label class="radio-card"><input type="radio" name="competition_level" value="streetball"> <span>Iso-heavy streetball</span></label>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label">Solo gym access?</label>
+            <select name="solo_gym">
+              <option value="">Select...</option>
+              <option value="yes">Yes</option>
+              <option value="no">No — outdoor or no individual access</option>
+            </select>
+          </div>
+          <div class="field" id="cond-gym-hours">
+            <label class="field-label">Hours/week for solo work</label>
+            <select name="solo_hours">
+              <option value="">Select...</option>
+              <option value="lt1">Less than 1 hour</option>
+              <option value="1-2">1–2 hours</option>
+              <option value="3-4">3–4 hours</option>
+              <option value="5+">5+ hours</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Training partner available?</label>
+          <div class="radio-row">
+            <label class="radio-card"><input type="radio" name="training_partner" value="yes"> <span>Yes</span></label>
+            <label class="radio-card"><input type="radio" name="training_partner" value="no"> <span>No — mostly solo</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Days/week of intense physical training outside basketball (lifting, running, other sports)?</label>
+          <div class="radio-row">
+            <label class="radio-card"><input type="radio" name="other_training" value="0"> <span>0 — basketball is my only exercise</span></label>
+            <label class="radio-card"><input type="radio" name="other_training" value="1-2"> <span>1–2 days</span></label>
+            <label class="radio-card"><input type="radio" name="other_training" value="3-4"> <span>3–4 days</span></label>
+            <label class="radio-card"><input type="radio" name="other_training" value="5+"> <span>5+ days</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Any injury or physical limitations? <span class="hint">Optional but important for drill prescription</span></label>
+          <input type="text" name="injuries" placeholder="e.g. bad left knee, chronic ankle sprains, lower back issues, or leave blank" />
+        </div>
+      </section>
+
+      <!-- ── SECTION 3: OFFENSIVE GAME ── -->
+      <section class="form-section" id="sec-offense">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <div>
+            <h2>The Arsenal</h2>
+            <p class="section-desc">How you actually score — not how you wish you scored.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">In a game to 15, how did you score your last 5 points? <span class="hint">Think back to a real recent game</span></label>
+          <textarea name="last_5_points" rows="3" placeholder="e.g. Two layups in transition, one catch-and-shoot three, one putback, one floater off a drive"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Primary playstyle <span class="hint">Pick 1</span></label>
+          <div class="radio-row flex-wrap" id="archetype-primary">
+            <label class="radio-card"><input type="radio" name="archetype_primary" value="slasher"> <span>Slasher</span></label>
+            <label class="radio-card"><input type="radio" name="archetype_primary" value="spot_up_shooter"> <span>Spot-up Shooter</span></label>
+            <label class="radio-card"><input type="radio" name="archetype_primary" value="pullup_shooter"> <span>Pull-up Shooter</span></label>
+            <label class="radio-card"><input type="radio" name="archetype_primary" value="facilitator"> <span>Facilitator / Playmaker</span></label>
+            <label class="radio-card"><input type="radio" name="archetype_primary" value="post_scorer"> <span>Post Scorer</span></label>
+            <label class="radio-card"><input type="radio" name="archetype_primary" value="rim_runner"> <span>Rim Runner</span></label>
+            <label class="radio-card"><input type="radio" name="archetype_primary" value="iso_scorer"> <span>Iso Scorer</span></label>
+            <label class="radio-card"><input type="radio" name="archetype_primary" value="3_and_d"> <span>3-and-D</span></label>
+            <label class="radio-card"><input type="radio" name="archetype_primary" value="off_ball_mover"> <span>Off-ball Mover</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Secondary playstyle <span class="hint">Pick 1</span></label>
+          <div class="radio-row flex-wrap">
+            <label class="radio-card"><input type="radio" name="archetype_secondary" value="slasher"> <span>Slasher</span></label>
+            <label class="radio-card"><input type="radio" name="archetype_secondary" value="spot_up_shooter"> <span>Spot-up Shooter</span></label>
+            <label class="radio-card"><input type="radio" name="archetype_secondary" value="pullup_shooter"> <span>Pull-up Shooter</span></label>
+            <label class="radio-card"><input type="radio" name="archetype_secondary" value="facilitator"> <span>Facilitator / Playmaker</span></label>
+            <label class="radio-card"><input type="radio" name="archetype_secondary" value="post_scorer"> <span>Post Scorer</span></label>
+            <label class="radio-card"><input type="radio" name="archetype_secondary" value="rim_runner"> <span>Rim Runner</span></label>
+            <label class="radio-card"><input type="radio" name="archetype_secondary" value="iso_scorer"> <span>Iso Scorer</span></label>
+            <label class="radio-card"><input type="radio" name="archetype_secondary" value="hustle_energy"> <span>Hustle / Energy</span></label>
+            <label class="radio-card"><input type="radio" name="archetype_secondary" value="off_ball_mover"> <span>Off-ball Mover</span></label>
+            <label class="radio-card"><input type="radio" name="archetype_secondary" value="none"> <span>None — I'm one-dimensional</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">What's your go-to move — the thing you go to when you need a bucket?</label>
+          <input type="text" name="goto_move" placeholder="e.g. Right hand drive into a euro step or scoop layup" />
+        </div>
+
+        <div class="field">
+          <label class="field-label">What's your second option when that gets taken away?</label>
+          <input type="text" name="second_option" placeholder="e.g. Kick out to the open man, or pull back and reset" />
+        </div>
+
+        <div class="field">
+          <label class="field-label">Primary scoring zone</label>
+          <div class="radio-row flex-wrap">
+            <label class="radio-card"><input type="radio" name="scoring_primary" value="rim"> <span>At the rim / paint</span></label>
+            <label class="radio-card"><input type="radio" name="scoring_primary" value="midrange"> <span>Mid-range (elbow, short corner)</span></label>
+            <label class="radio-card"><input type="radio" name="scoring_primary" value="three"> <span>Three-point line</span></label>
+            <label class="radio-card"><input type="radio" name="scoring_primary" value="floater_zone"> <span>Floater zone (8-15 ft)</span></label>
+            <label class="radio-card"><input type="radio" name="scoring_primary" value="post"> <span>Post / low block</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Secondary scoring zone</label>
+          <div class="radio-row flex-wrap">
+            <label class="radio-card"><input type="radio" name="scoring_secondary" value="rim"> <span>At the rim / paint</span></label>
+            <label class="radio-card"><input type="radio" name="scoring_secondary" value="midrange"> <span>Mid-range</span></label>
+            <label class="radio-card"><input type="radio" name="scoring_secondary" value="three"> <span>Three-point line</span></label>
+            <label class="radio-card"><input type="radio" name="scoring_secondary" value="floater_zone"> <span>Floater zone</span></label>
+            <label class="radio-card"><input type="radio" name="scoring_secondary" value="post"> <span>Post / low block</span></label>
+            <label class="radio-card"><input type="radio" name="scoring_secondary" value="none"> <span>None — I only score from one zone</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Handle check — how many dribbles do you typically need to get to your spot?</label>
+          <div class="radio-row">
+            <label class="radio-card"><input type="radio" name="handle_dribbles" value="1-2"> <span>1–2 dribbles — I'm a straight-line attacker</span></label>
+            <label class="radio-card"><input type="radio" name="handle_dribbles" value="3-4"> <span>3–4 dribbles — I need a few moves to create</span></label>
+            <label class="radio-card"><input type="radio" name="handle_dribbles" value="unlimited"> <span>As many as it takes — I can break my man down indefinitely</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Pressure handle — how comfortable are you bringing the ball up against full-court pressure?</label>
+          <div class="radio-row">
+            <label class="radio-card"><input type="radio" name="pressure_handle" value="confident"> <span>Confident — I don't mind being pressed</span></label>
+            <label class="radio-card"><input type="radio" name="pressure_handle" value="okay"> <span>Okay — I can handle it but it rattles me a bit</span></label>
+            <label class="radio-card"><input type="radio" name="pressure_handle" value="pass_it_off"> <span>I'd rather pass it off — pressure hurts my handle</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">The Defender Test — how do defenders typically play you on-ball?</label>
+          <div class="checkbox-grid">
+            <label class="check-card"><input type="checkbox" name="defender_test" value="sag_off"> <span>Sag off and dare me to shoot</span></label>
+            <label class="check-card"><input type="checkbox" name="defender_test" value="press_tight"> <span>Press up tight and try to deny the ball</span></label>
+            <label class="check-card"><input type="checkbox" name="defender_test" value="straight_up"> <span>Play me straight up — no strong lean</span></label>
+            <label class="check-card"><input type="checkbox" name="defender_test" value="force_weak_hand"> <span>Force me to my weak hand</span></label>
+            <label class="check-card"><input type="checkbox" name="defender_test" value="depends"> <span>Depends on who's guarding me</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">When you drive and face contact at the rim, what usually happens?</label>
+          <div class="radio-row flex-wrap">
+            <label class="radio-card"><input type="radio" name="contact_finish" value="finish_through"> <span>I finish through it</span></label>
+            <label class="radio-card"><input type="radio" name="contact_finish" value="adjust_avoid"> <span>I adjust my angle and avoid contact</span></label>
+            <label class="radio-card"><input type="radio" name="contact_finish" value="wild_shot"> <span>I throw up a wild shot and hope</span></label>
+            <label class="radio-card"><input type="radio" name="contact_finish" value="pass_out"> <span>I pass out of it</span></label>
+            <label class="radio-card"><input type="radio" name="contact_finish" value="draw_foul"> <span>I draw the foul</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Name a specific move you've tried in an empty gym but are afraid to use in a real game <span class="hint">This becomes your "Aspiration Gap" section</span></label>
+          <input type="text" name="aspiration_move" placeholder="e.g. Hesitation crossover into a pull-up, step-back three, behind-the-back in traffic" />
+        </div>
+
+        <div class="field">
+          <label class="field-label">Pro player reference <span class="hint">Optional — whose game do you study or want to emulate elements of?</span></label>
+          <input type="text" name="pro_reference" placeholder="e.g. SGA, Kyrie, Brunson, CP3" />
+        </div>
+      </section>
+
+      <!-- ── SECTION 4: DEFENSIVE GAME ── -->
+      <section class="form-section" id="sec-defense">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <div>
+            <h2>The Shield</h2>
+            <p class="section-desc">How you get scored on is the most honest data the LLM gets about your defense.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">The Turnstile Test — how do you get scored on most? <span class="hint">Pick all that apply</span></label>
+          <div class="checkbox-grid">
+            <label class="check-card"><input type="checkbox" name="turnstile" value="blown_by"> <span>Blown by off the dribble</span></label>
+            <label class="check-card"><input type="checkbox" name="turnstile" value="shot_over"> <span>Shot over — they're taller or I can't contest</span></label>
+            <label class="check-card"><input type="checkbox" name="turnstile" value="outmuscled"> <span>Out-muscled in the post or on the drive</span></label>
+            <label class="check-card"><input type="checkbox" name="turnstile" value="lost_offball"> <span>Lost off-ball — I can't track my man through screens</span></label>
+            <label class="check-card"><input type="checkbox" name="turnstile" value="dying_on_screens"> <span>Dying on screens — I'm always a step behind</span></label>
+            <label class="check-card"><input type="checkbox" name="turnstile" value="pump_fakes"> <span>Biting on pump fakes — I leave my feet constantly</span></label>
+            <label class="check-card"><input type="checkbox" name="turnstile" value="gambling"> <span>Gambling for steals and giving up easy buckets</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Do you primarily guard on-ball or off-ball?</label>
+          <div class="radio-row">
+            <label class="radio-card"><input type="radio" name="defense_role" value="on_ball"> <span>On-ball — I'm guarding the ball handler</span></label>
+            <label class="radio-card"><input type="radio" name="defense_role" value="off_ball"> <span>Off-ball — I'm guarding cutters and shooters</span></label>
+            <label class="radio-card"><input type="radio" name="defense_role" value="both"> <span>Both — varies every possession</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Defensive identity — how would you describe yourself?</label>
+          <div class="radio-row flex-wrap">
+            <label class="radio-card"><input type="radio" name="defense_identity" value="pest"> <span>Pest — I'm annoying, apply constant pressure</span></label>
+            <label class="radio-card"><input type="radio" name="defense_identity" value="clamp"> <span>Clamp — I lock guys up and take it personally</span></label>
+            <label class="radio-card"><input type="radio" name="defense_identity" value="gambler"> <span>Gambler — I go for steals too much</span></label>
+            <label class="radio-card"><input type="radio" name="defense_identity" value="solid"> <span>Solid but not spectacular — I don't give up easy buckets</span></label>
+            <label class="radio-card"><input type="radio" name="defense_identity" value="weak_link"> <span>Weak link — I get scored on more than I want to admit</span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── SECTION 5: PATTERNS & REALITY CHECK ── -->
+      <section class="form-section" id="sec-patterns">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <div>
+            <h2>The Reality Check</h2>
+            <p class="section-desc">Your patterns, tendencies, and self-awareness. The more specific you are, the better your guide.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">On your team, what's your role?</label>
+          <div class="radio-row flex-wrap">
+            <label class="radio-card"><input type="radio" name="team_role" value="scorer"> <span>The scorer — I'm the one creating buckets</span></label>
+            <label class="radio-card"><input type="radio" name="team_role" value="setup"> <span>The setup guy — I create for others</span></label>
+            <label class="radio-card"><input type="radio" name="team_role" value="dirty_work"> <span>The dirty work — screens, rebounds, defense</span></label>
+            <label class="radio-card"><input type="radio" name="team_role" value="best_player"> <span>Best player on my team</span></label>
+            <label class="radio-card"><input type="radio" name="team_role" value="middle"> <span>Middle of the pack</span></label>
+            <label class="radio-card"><input type="radio" name="team_role" value="outmatched"> <span>Usually the underdog</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">When you don't have the ball, what are you doing?</label>
+          <div class="radio-row flex-wrap">
+            <label class="radio-card"><input type="radio" name="offball_habits" value="spotting_up"> <span>Spotting up in the corner</span></label>
+            <label class="radio-card"><input type="radio" name="offball_habits" value="cutting"> <span>Cutting — I'm always looking to backdoor or flare</span></label>
+            <label class="radio-card"><input type="radio" name="offball_habits" value="setting_screens"> <span>Setting screens</span></label>
+            <label class="radio-card"><input type="radio" name="offball_habits" value="standing"> <span>Honestly just standing and watching</span></label>
+            <label class="radio-card"><input type="radio" name="offball_habits" value="mix"> <span>Mix of spotting up and cutting</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Does any of this happen to you? <span class="hint">Check everything that applies</span></label>
+          <div class="checkbox-grid">
+            <label class="check-card"><input type="checkbox" name="scenarios" value="hesitate_shoot"> <span>I'm open but hesitate to shoot</span></label>
+            <label class="check-card"><input type="checkbox" name="scenarios" value="lose_man_offball"> <span>I lose my man off-ball</span></label>
+            <label class="check-card"><input type="checkbox" name="scenarios" value="stop_getting_ball"> <span>I stop getting the ball when I'm playing badly</span></label>
+            <label class="check-card"><input type="checkbox" name="scenarios" value="force_offense"> <span>I force offense when the defense is playing me well</span></label>
+            <label class="check-card"><input type="checkbox" name="scenarios" value="get_in_head"> <span>I get in my head after one bad play and spiral</span></label>
+            <label class="check-card"><input type="checkbox" name="scenarios" value="one_speed"> <span>I play at one speed — no gear changes</span></label>
+            <label class="check-card"><input type="checkbox" name="scenarios" value="predictable"> <span>I'm predictable — defenders know what I'm going to do</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Describe the exact sequence of events the last time you had a bad game or got frustrated on the court <span class="hint">Walk through what happened — this is your highest-signal input</span></label>
+          <textarea name="bad_game_narrative" rows="4" placeholder="e.g. Hit my first drive, they started sagging off. Tried shooting, went 1-for-5 from three. Got frustrated, started forcing drives into traffic. Turned it over three times. Stopped getting the ball from teammates."></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label">What breaks down first when you're tired?</label>
+          <input type="text" name="fatigue_breakdown" placeholder="e.g. Handle gets sloppy, I settle for early pull-ups, my shot goes short, I stop moving off-ball" />
+        </div>
+
+        <div class="field">
+          <label class="field-label">When your jumper isn't falling, where is it typically missing?</label>
+          <div class="checkbox-grid">
+            <label class="check-card"><input type="checkbox" name="miss_pattern" value="short"> <span>Short — not enough arc or leg drive</span></label>
+            <label class="check-card"><input type="checkbox" name="miss_pattern" value="long"> <span>Long — too much force</span></label>
+            <label class="check-card"><input type="checkbox" name="miss_pattern" value="left"> <span>Left — possible alignment issue</span></label>
+            <label class="check-card"><input type="checkbox" name="miss_pattern" value="right"> <span>Right — possible alignment issue</span></label>
+            <label class="check-card"><input type="checkbox" name="miss_pattern" value="varies"> <span>It varies — no consistent pattern</span></label>
+            <label class="check-card"><input type="checkbox" name="miss_pattern" value="dont_shoot"> <span>I don't shoot enough to know</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">What are you great at that you want to make even better?</label>
+          <textarea name="best_skill" rows="2" placeholder="e.g. Court vision — I see the open man before anyone else. I want to use it to create better shots, not just passes."></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Anything else the LLM should know about your game? <span class="hint">Optional — patterns, context, anything you didn't get to say above</span></label>
+          <textarea name="anything_else" rows="3" placeholder="Open field — add anything relevant that the form didn't ask about"></textarea>
+        </div>
+      </section>
+
+      <!-- ── SUBMIT ── -->
+      <div class="submit-area">
+        <button type="button" id="generateBtn" class="btn-generate">
+          Generate My Study Guide Prompt
+        </button>
+        <p class="submit-hint">This builds the full prompt. Copy it and paste into Gemini (or any LLM with deep research).</p>
+      </div>
+    </form>
+
+    <!-- ── OUTPUT ── -->
+    <div id="outputArea" class="output-area hidden">
+      <div class="output-header">
+        <div>
+          <h2>Your Prompt Is Ready</h2>
+          <p>Paste this into <strong>Gemini Deep Research</strong>, <strong>ChatGPT</strong>, or any LLM with web search. Give it 1–3 minutes to research and generate your guide.</p>
+        </div>
+        <button id="copyBtn" class="btn-copy">Copy to Clipboard</button>
+      </div>
+      <textarea id="promptOutput" class="prompt-output" readonly></textarea>
+      <div id="copyConfirm" class="copy-confirm hidden">Copied!</div>
+    </div>
+  </div>
+
+  <script src="prompt.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
